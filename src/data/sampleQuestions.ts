@@ -2,7 +2,7 @@ import { ExamPackage, Question } from '../types';
 
 export const DEFAULT_PACKAGES: ExamPackage[] = [
   {
-    id: "PKG-UTBK-2026",
+    id: "PKG-UTBK",
     name: "UTBK SNBT",
     category: "UTBK SNBT",
     description: "Tryout berskala nasional sesuai standar BPPP Kemendikbudristek. Paket Tryout ini dirancang secara detail untuk menguji ketahanan kognitif dan nalar berpikir kritis.",
@@ -20,7 +20,7 @@ export const DEFAULT_PACKAGES: ExamPackage[] = [
     isPremium: false
   },
   {
-    id: "PKG-KEDINASAN-2026",
+    id: "PKG-KEDINASAN",
     name: "Kedinasan",
     category: "Kedinasan",
     description: "Persiapan intensif Seleksi Kompetensi Dasar (SKD) untuk Sekolah Kedinasan (STAN, IPDN, STIS, STMKG, Poltekip). Pola soal HOTS standar BKN.",
@@ -34,7 +34,7 @@ export const DEFAULT_PACKAGES: ExamPackage[] = [
     isPremium: true
   },
   {
-    id: "PKG-CPNS-2026",
+    id: "PKG-CPNS",
     name: "CPNS",
     category: "CPNS",
     description: "Simulasi Computer Assisted Test (CAT) Seleksi Penerimaan Calon Pegawai Negeri Sipil nasional ter-update sesuai kisi-kisi KemenpanRB.",
@@ -48,7 +48,7 @@ export const DEFAULT_PACKAGES: ExamPackage[] = [
     isPremium: false
   },
   {
-    id: "PKG-TNIPOLRI-2026",
+    id: "PKG-TNIPOLRI",
     name: "TNI / Polri",
     category: "TNI / Polri",
     description: "Akuratif simulasi tes akademik, regulasi kebangsaan dan pengetahuan umum terpadu bagi calon prajurit Akmil, Akpol, maupun Bintara.",
@@ -62,7 +62,7 @@ export const DEFAULT_PACKAGES: ExamPackage[] = [
     isPremium: true
   },
   {
-    id: "PKG-BUMN-2026",
+    id: "PKG-BUMN",
     name: "BUMN",
     category: "BUMN",
     description: "Uji kelayakan rekrutmen bersama BUMN (RBB) mencakup Tes Kemampuan Dasar (TKD) dan evaluasi Core Values AKHLAK yang baku.",
@@ -75,7 +75,7 @@ export const DEFAULT_PACKAGES: ExamPackage[] = [
     isPremium: true
   },
   {
-    id: "PKG-PPPK-2026",
+    id: "PKG-PPPK",
     name: "PPPK",
     category: "PPPK",
     description: "Simulasi uji kompetensi pegawai pemerintah dengan perjanjian kerja, mencakup kompetensi teknis, manajerial, dan sosiokultural.",
@@ -89,7 +89,7 @@ export const DEFAULT_PACKAGES: ExamPackage[] = [
     isPremium: false
   },
   {
-    id: "PKG-PSIKOTES-2026",
+    id: "PKG-PSIKOTES",
     name: "Psikotes",
     category: "Psikotes",
     description: "Evaluasi aspek kecerdasan kognitif, stabilitas psikologis, diagram spasial, penalaran analitik, serta tes konsistensi kepribadian.",
@@ -103,7 +103,7 @@ export const DEFAULT_PACKAGES: ExamPackage[] = [
     isPremium: true
   },
   {
-    id: "PKG-TKAUMUM-2026",
+    id: "PKG-TKAUMUM",
     name: "TKA Umum",
     category: "TKA Umum",
     description: "Evaluasi penguasaan materi akademik kurikulum nasional sekolah dasar (SD), sekolah menengah pertama (SMP), dan atas (SMA).",
@@ -173,10 +173,10 @@ export const DEFAULT_PACKAGES: ExamPackage[] = [
 ];
 
 export const DEFAULT_QUESTIONS: Question[] = [
-  // PKG-UTBK-2026 Questions
+  // PKG-UTBK Questions
   {
     id: "Q-UTBK-01",
-    examId: "PKG-UTBK-2026",
+    examId: "PKG-UTBK",
     subExamName: "Penalaran Umum",
     questionText: "Semua siswa Bimbel Kata Kita yang mengikuti kelas intensif lolos ke Perguruan Tinggi Negeri (PTN) favorit. Sebagian siswa yang lolos ke PTN favorit mendapatkan beasiswa berprestasi.\n\nSimpulan mana yang PALING TEPAT berdasarkan pernyataan di atas?",
     options: {
@@ -191,7 +191,7 @@ export const DEFAULT_QUESTIONS: Question[] = [
   },
   {
     id: "Q-UTBK-02",
-    examId: "PKG-UTBK-2026",
+    examId: "PKG-UTBK",
     subExamName: "Pengetahuan Kuantitatif",
     questionText: "Jika x dan y memenuhi sistem persamaan linear berikut:\n3x + 2y = 12\n2x - y = 1\n\nBerapakah nilai dari 5x - 3y?",
     options: {
@@ -206,7 +206,7 @@ export const DEFAULT_QUESTIONS: Question[] = [
   },
   {
     id: "Q-UTBK-03",
-    examId: "PKG-UTBK-2026",
+    examId: "PKG-UTBK",
     subExamName: "Pengetahuan Kuantitatif",
     questionText: "Sebuah segitiga memiliki alas sebesar (2x + 4) cm dan tinggi sebesar (x - 1) cm. Jika luas segitiga tersebut adalah 18 cm², berapakah nilai x yang memenuhi?",
     options: {
@@ -221,7 +221,7 @@ export const DEFAULT_QUESTIONS: Question[] = [
   },
   {
     id: "Q-UTBK-04",
-    examId: "PKG-UTBK-2026",
+    examId: "PKG-UTBK",
     subExamName: "Literasi B. Indonesia",
     questionText: "Bacalah paragraf berikut:\n\n'Kemajuan teknologi informasi saat ini bagaikan pisau bermata dua. Di satu sisi, ia mempermudah siswa Bimbel Kata Kita dalam mengakses jutaan bank soal UTBK berkualitas secara real-time. Di sisi lain, paparan media sosial yang berlebihan dapat menurunkan fokus belajar serta memicu kecemasan akademik tinggi.'\n\nIde pokok paragraf di atas adalah...",
     options: {
@@ -236,7 +236,7 @@ export const DEFAULT_QUESTIONS: Question[] = [
   },
   {
     id: "Q-UTBK-05",
-    examId: "PKG-UTBK-2026",
+    examId: "PKG-UTBK",
     subExamName: "Literasi B. Inggris",
     questionText: "Read the dialogue below:\n\nTeacher: 'Bagus, your score in the last mock test is remarkable. You have progressed significantly.'\nStudent: 'Thank you, sir. I have been putting extra efforts in practicing English materials through Kata Kita online portal.'\n\nWhat can be inferred about the student?",
     options: {
@@ -251,7 +251,7 @@ export const DEFAULT_QUESTIONS: Question[] = [
   },
   {
     id: "Q-UTBK-06",
-    examId: "PKG-UTBK-2026",
+    examId: "PKG-UTBK",
     subExamName: "Penalaran Matematika",
     questionText: "Seorang siswa membeli 3 buku latihan UTBK dan 2 pensil dengan harga Rp 145.000. Jika harga satu buku latihan UTBK dikurangi harga satu pensil adalah Rp 35.000, berapakah harga satu buku latihan UTBK tersebut?",
     options: {
@@ -266,7 +266,7 @@ export const DEFAULT_QUESTIONS: Question[] = [
   },
   {
     id: "Q-UTBK-07",
-    examId: "PKG-UTBK-2026",
+    examId: "PKG-UTBK",
     subExamName: "Pemahaman Bacaan",
     questionText: "Kata 'prestasi' pada kalimat utama teks bacaan di atas berantonim dengan kata...",
     options: {
@@ -280,10 +280,10 @@ export const DEFAULT_QUESTIONS: Question[] = [
     explanation: "Prestasi bermakna hasil yang telah dicapai (dari apa yang telah dilakukan/dikerjakan). Antonim atau lawan kata yang paling sesuai adalah kegagalan."
   },
 
-  // PKG-CPNS-2026 Questions
+  // PKG-CPNS Questions
   {
     id: "Q-CPNS-01",
-    examId: "PKG-CPNS-2026",
+    examId: "PKG-CPNS",
     subExamName: "Tes Inteligensi Umum (TIU)",
     questionText: "Deret angka berikut memiliki pola tertentu:\n3, 7, 15, 31, 63, ...\n\nBerapakah angka berikutnya yang paling cocok?",
     options: {
@@ -298,7 +298,7 @@ export const DEFAULT_QUESTIONS: Question[] = [
   },
   {
     id: "Q-CPNS-02",
-    examId: "PKG-CPNS-2026",
+    examId: "PKG-CPNS",
     subExamName: "Tes Wawasan Kebangsaan (TWK)",
     questionText: "Kedudukan Pancasila sebagai pandangan hidup bangsa Indonesia berarti Pancasila berfungsi sebagai...",
     options: {
@@ -313,7 +313,7 @@ export const DEFAULT_QUESTIONS: Question[] = [
   },
   {
     id: "Q-CPNS-03",
-    examId: "PKG-CPNS-2026",
+    examId: "PKG-CPNS",
     subExamName: "Tes Karakteristik Pribadi (TKP)",
     questionText: "Saat mengawas pelaksanaan Tryout Nasional di Bimbel Kata Kita secara tenang, Anda melihat salah satu koneksi internet siswa tiba-tiba mati total akibat gangguan teknis provider eksternal. Siswa tersebut mulai panik karena waktu berjalan terus. Apa tindakan terbaik Anda?",
     options: {
@@ -327,10 +327,10 @@ export const DEFAULT_QUESTIONS: Question[] = [
     explanation: "Dalam Tes Karakteristik Pribadi, pelayanan publik, profesionalisme, dan pemecahan masalah (problem solving) harus diutamakan secara ramah dan proaktif. Memberikan bantuan hotspot cadangan secara sigap adalah jawaban berbobot nilai tertinggi (5)."
   },
 
-  // PKG-KEDINASAN-2026 Questions
+  // PKG-KEDINASAN Questions
   {
     id: "Q-KED-01",
-    examId: "PKG-KEDINASAN-2026",
+    examId: "PKG-KEDINASAN",
     subExamName: "Tes Inteligensi Umum (TIU)",
     questionText: "Seorang pegawai kedinasan menyelesaikan input data registrasi 60 siswa dalam waktu 4 jam. Jika jumlah data registrasi bertambah menjadi 150 siswa, berapa jam kah total waktu yang dibutuhkan oleh pegawai tersebut untuk menyelesaikannya dengan kecepatan yang sama?",
     options: {
@@ -344,10 +344,10 @@ export const DEFAULT_QUESTIONS: Question[] = [
     explanation: "Ini merupakan kasus perbandingan senilai.\n60 siswa -> 4 jam\n150 siswa -> x jam\n60/150 = 4/x => x = (150 * 4)/60 = 600/60 = 10 jam."
   },
 
-  // PKG-BUMN-2026 Questions
+  // PKG-BUMN Questions
   {
     id: "Q-BUMN-01",
-    examId: "PKG-BUMN-2026",
+    examId: "PKG-BUMN",
     subExamName: "Core Values AKHLAK",
     questionText: "Salah satu pilar Core Values AKHLAK BUMN adalah 'Harmonis'. Manakah di antara tindakan berikut yang mencerminkan pilar tersebut dalam dunia kerja BUMN?",
     options: {
@@ -361,10 +361,10 @@ export const DEFAULT_QUESTIONS: Question[] = [
     explanation: "Pilar Harmonis menekankan nilai saling peduli dan menghargai perbedaan, serta membangun lingkungan kerja yang kondusif tanpa diskriminasi."
   },
 
-  // PKG-TNIPOLRI-2026 Questions
+  // PKG-TNIPOLRI Questions
   {
     id: "Q-TNI-01",
-    examId: "PKG-TNIPOLRI-2026",
+    examId: "PKG-TNIPOLRI",
     subExamName: "Tes Psikotes Kognitif",
     questionText: "BUMI : GLOBE = MAP : ...\n\nPilihlah kata yang memiliki padanan analogi terbaik untuk melengkapi relasi di atas!",
     options: {

@@ -35,7 +35,7 @@ export default function AIAssistant() {
     const q = query.toLowerCase();
 
     if (q.includes('tips') || q.includes('kuantitatif') || q.includes('matematika')) {
-      return `### 💡 Strategi Jitu Menguasai Penalaran Kuantitatif UTBK SNBT 2026:
+      return `### 💡 Strategi Jitu Menguasai Penalaran Kuantitatif UTBK SNBT:
 1. **Ubah Cerita Menjadi Matematika:** Cari tahu apa info yang diberikan, dan apa yang ditanyakan. Bangun sistem variabel sederhana (x, y, dst.).
 2. **Kuasai Aljabar Dasar:** Operasi pecahan, pemfaktoran kuadrat, dan perbandingan senilai/berbalik nilai adalah menu wajib yang menyumbang 60% soal matematika.
 3. **Gunakan Metode Eliminasi & Substitusi Cepat:** Di tryout online Kata Kita, Anda dapat menguji nilai terkecil/terbesar dari kelima pilihan opsi A-E untuk menghemat waktu daripada mencakar rumus panjang.

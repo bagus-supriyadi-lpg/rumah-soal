@@ -6,6 +6,12 @@ export interface ExamPackage {
   totalDurationMinutes: number;
   totalQuestions: number;
   subExams: string[];
+  subExamsConfig?: {
+    [subtestName: string]: {
+      durationMinutes: number;
+      questionCount: number;
+    }
+  };
   isPremium?: boolean;
 }
 
@@ -20,6 +26,9 @@ export interface Question {
     [key: string]: string; // A, B, C, D, E keys
   };
   optionImages?: {
+    [key: string]: string;
+  };
+  optionImagePositions?: {
     [key: string]: string;
   };
   correctOption: string; // 'A', 'B', 'C', 'D', 'E'
@@ -55,6 +64,8 @@ export interface UserRegistry {
   categoryInterest?: string;
   password?: string;
   photoUrl?: string;
+  phone?: string;
+  school?: string;
 }
 
 export interface LockState {

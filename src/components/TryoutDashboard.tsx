@@ -9,6 +9,144 @@ interface TryoutDashboardProps {
   userRole: 'admin' | 'student';
 }
 
+// Elegant dark gradients and responsive contrasted pairings to satisfy high readability
+const getCategoryTheme = (category: string) => {
+  switch (category) {
+    case 'UTBK SNBT':
+      return {
+        cardBg: 'bg-gradient-to-br from-[#0c142c] via-[#101e45] to-[#070b19] border-blue-500/25 text-white',
+        titleColor: 'text-white font-black',
+        descColor: 'text-slate-300',
+        metaColor: 'text-blue-300',
+        metaIcon: 'text-blue-400',
+        subSectionBg: 'bg-white/5 border-white/5',
+        subLabel: 'text-blue-200',
+        subBadge: 'text-white bg-white/10 border-white/5'
+      };
+    case 'Kedinasan':
+      return {
+        cardBg: 'bg-gradient-to-br from-[#1c080a] via-[#321114] to-[#140405] border-rose-500/25 text-white',
+        titleColor: 'text-white font-black',
+        descColor: 'text-rose-100/90',
+        metaColor: 'text-rose-300',
+        metaIcon: 'text-rose-400',
+        subSectionBg: 'bg-white/5 border-white/5',
+        subLabel: 'text-rose-200',
+        subBadge: 'text-white bg-white/10 border-white/5'
+      };
+    case 'CPNS':
+      return {
+        cardBg: 'bg-gradient-to-br from-[#211305] via-[#381f08] to-[#120a02] border-amber-500/25 text-white',
+        titleColor: 'text-white font-black',
+        descColor: 'text-amber-100/90',
+        metaColor: 'text-amber-300',
+        metaIcon: 'text-amber-401',
+        subSectionBg: 'bg-white/5 border-white/5',
+        subLabel: 'text-amber-200',
+        subBadge: 'text-white bg-white/10 border-white/5'
+      };
+    case 'TNI / Polri':
+      return {
+        cardBg: 'bg-gradient-to-br from-[#041913] via-[#072c21] to-[#020e0a] border-emerald-500/25 text-white',
+        titleColor: 'text-white font-black',
+        descColor: 'text-emerald-100/90',
+        metaColor: 'text-emerald-300',
+        metaIcon: 'text-emerald-400',
+        subSectionBg: 'bg-white/5 border-white/5',
+        subLabel: 'text-emerald-200',
+        subBadge: 'text-white bg-white/10 border-white/5'
+      };
+    case 'BUMN':
+      return {
+        cardBg: 'bg-gradient-to-br from-[#051121] via-[#0b2447] to-[#020810] border-sky-500/25 text-white',
+        titleColor: 'text-white font-black',
+        descColor: 'text-sky-100/90',
+        metaColor: 'text-sky-300',
+        metaIcon: 'text-sky-400',
+        subSectionBg: 'bg-white/5 border-white/5',
+        subLabel: 'text-sky-200',
+        subBadge: 'text-white bg-white/10 border-white/5'
+      };
+    case 'PPPK':
+      return {
+        cardBg: 'bg-gradient-to-br from-[#1e050f] via-[#350d1d] to-[#100208] border-pink-500/25 text-white',
+        titleColor: 'text-white font-black',
+        descColor: 'text-pink-100/90',
+        metaColor: 'text-pink-300',
+        metaIcon: 'text-pink-400',
+        subSectionBg: 'bg-white/5 border-white/5',
+        subLabel: 'text-pink-200',
+        subBadge: 'text-white bg-white/10 border-white/5'
+      };
+    case 'Psikotes':
+      return {
+        cardBg: 'bg-gradient-to-br from-[#051325] via-[#0c2444] to-[#010812] border-blue-500/25 text-white',
+        titleColor: 'text-white font-black',
+        descColor: 'text-slate-300',
+        metaColor: 'text-blue-300',
+        metaIcon: 'text-blue-400',
+        subSectionBg: 'bg-white/5 border-white/5',
+        subLabel: 'text-blue-200',
+        subBadge: 'text-white bg-white/10 border-white/5'
+      };
+    case 'TKA Umum':
+      return {
+        cardBg: 'bg-gradient-to-br from-[#011400] via-[#042802] to-[#000a00] border-green-500/25 text-white',
+        titleColor: 'text-white font-black',
+        descColor: 'text-green-100/90',
+        metaColor: 'text-green-300',
+        metaIcon: 'text-green-400',
+        subSectionBg: 'bg-white/5 border-white/5',
+        subLabel: 'text-green-200',
+        subBadge: 'text-white bg-white/10 border-white/5'
+      };
+    case 'Bahasa Inggris':
+      return {
+        cardBg: 'bg-gradient-to-br from-[#19091f] via-[#2f133a] to-[#0e0412] border-fuchsia-500/25 text-white',
+        titleColor: 'text-white font-black',
+        descColor: 'text-purple-100/90',
+        metaColor: 'text-purple-200',
+        metaIcon: 'text-fuchsia-400',
+        subSectionBg: 'bg-white/5 border-white/5',
+        subLabel: 'text-fuchsia-200',
+        subBadge: 'text-white bg-white/10 border-white/5'
+      };
+    case 'Matematika':
+      return {
+        cardBg: 'bg-gradient-to-br from-[#0c0521] via-[#160a3d] to-[#060210] border-indigo-500/25 text-white',
+        titleColor: 'text-white font-black',
+        descColor: 'text-indigo-100/90',
+        metaColor: 'text-indigo-300',
+        metaIcon: 'text-indigo-400',
+        subSectionBg: 'bg-white/5 border-white/5',
+        subLabel: 'text-indigo-200',
+        subBadge: 'text-white bg-white/10 border-white/5'
+      };
+    case 'Asesmen Nasional':
+      return {
+        cardBg: 'bg-gradient-to-br from-[#0f172a] via-[#1e293b] to-[#020617] border-slate-500/25 text-white',
+        titleColor: 'text-white font-black',
+        descColor: 'text-slate-300',
+        metaColor: 'text-slate-400',
+        metaIcon: 'text-slate-300',
+        subSectionBg: 'bg-white/5 border-white/5',
+        subLabel: 'text-slate-205',
+        subBadge: 'text-white bg-white/10 border-white/5'
+      };
+    default:
+      return {
+        cardBg: 'bg-gradient-to-br from-[#120021] via-[#240042] to-[#08000f] border-purple-500/25 text-white',
+        titleColor: 'text-white font-black',
+        descColor: 'text-purple-100/90',
+        metaColor: 'text-purple-305',
+        metaIcon: 'text-purple-400',
+        subSectionBg: 'bg-white/5 border-white/5',
+        subLabel: 'text-purple-200',
+        subBadge: 'text-white bg-white/10 border-white/5'
+      };
+  }
+};
+
 export default function TryoutDashboard({ 
   packages, 
   locks, 
@@ -121,36 +259,34 @@ export default function TryoutDashboard({
       <div className="grid grid-cols-1 md:grid-cols-2 gap-8" id="packages-mesh">
         {filteredPackages.map((pkg) => {
           const locked = isLocked(pkg);
+          const theme = getCategoryTheme(pkg.category);
           
           return (
             <div 
               key={pkg.id} 
-              className={`bg-white rounded-2xl border ${
-                locked ? 'border-slate-100 bg-slate-50/50' : 'border-slate-100'
-              } p-6 shadow-sm hover:shadow-md transition-shadow relative flex flex-col justify-between space-y-6`}
+              className={`${theme.cardBg} rounded-2xl border p-6 shadow-lg hover:shadow-2xl transition-all duration-300 relative flex flex-col justify-between space-y-6 group overflow-hidden`}
               id={`package-card-${pkg.id}`}
             >
+              {/* Subtle light overlay inside card */}
+              <div className="absolute inset-0 bg-white/5 opacity-0 group-hover:opacity-100 transition-opacity duration-300 pointer-events-none"></div>
+              
               <div className="space-y-4">
                 {/* Header row */}
-                <div className="flex justify-between items-center">
-                  <span className={`inline-block text-[10px] font-extrabold uppercase px-2.5 py-1 rounded-md tracking-wider ${
-                    locked 
-                      ? 'bg-amber-50 text-amber-700 border border-amber-100' 
-                      : 'bg-blue-50 text-blue-700 border border-blue-100'
-                  }`}>
-                    <i className="fa-solid fa-folder-open mr-1.5 text-xs"></i>
+                <div className="flex justify-between items-center bg-transparent">
+                  <span className="inline-block text-[10px] font-extrabold uppercase px-2.5 py-1 rounded-xl tracking-wider bg-white/10 text-white border border-white/10">
+                    <i className="fa-solid fa-folder-open mr-1.5 text-xs text-white"></i>
                     {pkg.category}
                   </span>
 
                   {/* Lock Indicator */}
-                  <div className="flex items-center space-x-1.5 text-xs">
+                  <div className="flex items-center space-x-1.5 text-xs bg-transparent">
                     {locked ? (
-                      <span className="flex items-center space-x-1 text-xs text-amber-600 font-bold bg-amber-50 px-2.5 py-0.5 rounded-full border border-amber-100">
+                      <span className="flex items-center space-x-1 text-xs text-amber-300 bg-amber-500/10 px-3 py-1 rounded-full border border-amber-500/25 font-bold">
                         <i className="fa-solid fa-lock text-[10px] mr-1"></i>
                         <span>Premium</span>
                       </span>
                     ) : (
-                      <span className="flex items-center space-x-1 text-xs text-emerald-600 font-bold bg-emerald-50 px-2.5 py-0.5 rounded-full border border-emerald-100">
+                      <span className="flex items-center space-x-1 text-xs text-emerald-300 bg-emerald-500/10 px-3 py-1 rounded-full border border-emerald-500/25 font-bold">
                         <i className="fa-solid fa-lock-open text-[10px] mr-1"></i>
                         <span>Gratis</span>
                       </span>
@@ -159,35 +295,35 @@ export default function TryoutDashboard({
                 </div>
 
                 {/* Name */}
-                <h3 className="font-display font-extrabold text-xl text-slate-800 leading-tight">
+                <h3 className={`font-display font-extrabold text-xl ${theme.titleColor} leading-tight`}>
                   {pkg.name}
                 </h3>
 
                 {/* Description */}
-                <p className="text-xs text-slate-505 leading-relaxed font-sans">
+                <p className={`text-xs ${theme.descColor} leading-relaxed font-sans`}>
                   {pkg.description}
                 </p>
 
                 {/* Metadata details */}
-                <div className="flex flex-wrap gap-x-6 gap-y-2 pt-2 text-xs font-semibold text-slate-400">
-                  <span className="flex items-center space-x-1.5">
-                    <i className="fa-regular fa-clock text-slate-300"></i>
+                <div className="flex flex-wrap gap-x-6 gap-y-2 pt-2 text-xs font-semibold">
+                  <span className={`flex items-center space-x-1.5 ${theme.metaColor}`}>
+                    <i className={`fa-regular fa-clock ${theme.metaIcon}`}></i>
                     <span>{pkg.totalDurationMinutes} Menit</span>
                   </span>
-                  <span className="flex items-center space-x-1.5">
-                    <i className="fa-regular fa-file-lines text-slate-300"></i>
+                  <span className={`flex items-center space-x-1.5 ${theme.metaColor}`}>
+                    <i className={`fa-regular fa-file-lines ${theme.metaIcon}`}></i>
                     <span>{pkg.totalQuestions} Soal Sampel</span>
                   </span>
                 </div>
 
                 {/* List of sub tests */}
-                <div className="bg-slate-50 rounded-xl p-3.5 border border-slate-100">
-                  <p className="text-[10px] uppercase font-bold tracking-widest text-slate-400 mb-2">
+                <div className={`${theme.subSectionBg} rounded-xl p-3.5 border`}>
+                  <p className={`text-[10px] uppercase font-bold tracking-widest ${theme.subLabel} mb-2`}>
                     <i className="fa-solid fa-list-check mr-1 text-[9px]"></i> Detail Struktur Ujian:
                   </p>
                   <div className="flex flex-wrap gap-1.5">
                     {pkg.subExams.map((sub, i) => (
-                      <span key={i} className="text-[10px] font-bold text-slate-600 bg-white border border-slate-100/50 px-2.5 py-1 rounded-lg">
+                      <span key={i} className={`text-[10px] font-bold border px-2.5 py-1 rounded-lg ${theme.subBadge}`}>
                         {sub}
                       </span>
                     ))}
@@ -196,18 +332,18 @@ export default function TryoutDashboard({
               </div>
 
               {/* Start Button & Admin Override */}
-              <div className="border-t border-slate-50 pt-4 flex items-center justify-between gap-4">
+              <div className="border-t border-white/10 pt-4 flex items-center justify-between gap-4">
                 {locked && userRole !== 'admin' ? (
-                  <div className="w-full flex flex-col sm:flex-row items-center justify-between gap-3 text-xs bg-amber-50/50 p-3 rounded-xl border border-amber-100">
-                    <span className="text-amber-800 leading-snug font-semibold text-center sm:text-left flex items-start space-x-2">
-                      <i className="fa-solid fa-triangle-exclamation text-amber-500 mt-0.5" />
+                  <div className="w-full flex flex-col sm:flex-row items-center justify-between gap-3 text-xs bg-amber-500/10 p-3 rounded-xl border border-amber-500/20">
+                    <span className="text-amber-250 leading-snug font-semibold text-center sm:text-left flex items-start space-x-2">
+                      <i className="fa-solid fa-triangle-exclamation text-amber-400 mt-0.5" />
                       <span>Paket premium terkunci. Silakan hubungi CS Bimbel Kata Kita untuk membuka akses.</span>
                     </span>
                     <a
                       href="https://wa.me/6285179973232?text=Halo%20Admin%20Bimbel%20Kata%20Kita,%20saya%20tertarik%20membuka%20paket%20tryout%20Premium%20ini."
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="px-4 py-2 bg-amber-500 hover:bg-amber-600 text-white font-bold rounded-xl transition-all hover:scale-105 shrink-0 flex items-center space-x-1 shadow-md shadow-amber-100 text-xs"
+                      className="px-4 py-2 bg-amber-500 hover:bg-amber-600 text-white font-bold rounded-xl transition-all hover:scale-105 shrink-0 flex items-center space-x-1 shadow-md shadow-amber-900/10 text-xs"
                     >
                       <span>Beli Akses</span>
                       <i className="fa-solid fa-arrow-up-right-from-square text-[10px]"></i>
@@ -215,16 +351,16 @@ export default function TryoutDashboard({
                   </div>
                 ) : (
                   <>
-                    <div className="text-xs text-slate-400 leading-none">
+                    <div className="text-xs text-white/60 leading-none">
                       {locked && userRole === 'admin' && (
-                        <span className="text-[10px] text-purple-700 font-extrabold bg-purple-50 px-2 py-1 rounded-md uppercase tracking-wider border border-purple-100">
+                        <span className="text-[10px] text-purple-305 font-extrabold bg-purple-555/20 px-2 py-1 rounded-md uppercase tracking-wider border border-purple-500/20">
                           <i className="fa-solid fa-user-gear mr-1"></i> Admin Override
                         </span>
                       )}
                     </div>
                     <button
                       onClick={() => onStartExam(pkg.id)}
-                      className="px-5 py-2.5 bg-blue-600 hover:bg-blue-700 text-white font-bold rounded-xl shadow-md shadow-blue-100 flex items-center space-x-2 transition-transform hover:scale-102 cursor-pointer text-xs uppercase tracking-wider"
+                      className="px-5 py-2.5 bg-blue-600 hover:bg-blue-500 text-white font-bold rounded-xl shadow-md shadow-blue-900/20 flex items-center space-x-2 transition-transform hover:scale-102 cursor-pointer text-xs uppercase tracking-wider"
                     >
                       <i className="fa-solid fa-play"></i>
                       <span>Mulai Tryout</span>

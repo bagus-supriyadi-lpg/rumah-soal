@@ -6,6 +6,8 @@ import TryoutPlayer from './components/TryoutPlayer';
 import AIAssistant from './components/AIAssistant';
 import AdminPanel from './components/AdminPanel';
 import AuthPortal from './components/AuthPortal';
+import StudentPortal from './components/StudentPortal';
+import AdminPortal from './components/AdminPortal';
 
 import { ExamPackage, Question, StudentAttempt, UserRegistry } from './types';
 import { DEFAULT_PACKAGES, DEFAULT_QUESTIONS } from './data/sampleQuestions';
@@ -23,8 +25,23 @@ export default function App() {
   const [activeExamId, setActiveExamId] = useState<string | null>(null);
 
   // Core Data States
-  const [packages, setPackages] = useState<ExamPackage[]>(DEFAULT_PACKAGES);
-  const [questions, setQuestions] = useState<Question[]>(DEFAULT_QUESTIONS);
+  const [packages, setPackages] = useState<ExamPackage[]>(() => {
+    const saved = localStorage.getItem('katakita_packages');
+    return saved ? JSON.parse(saved) : DEFAULT_PACKAGES;
+  });
+  const [questions, setQuestions] = useState<Question[]>(() => {
+    const saved = localStorage.getItem('katakita_questions');
+    return saved ? JSON.parse(saved) : DEFAULT_QUESTIONS;
+  });
+
+  // Sync state changes to storage
+  useEffect(() => {
+    localStorage.setItem('katakita_packages', JSON.stringify(packages));
+  }, [packages]);
+
+  useEffect(() => {
+    localStorage.setItem('katakita_questions', JSON.stringify(questions));
+  }, [questions]);
   
   // Premium lock status mapping
   const [locks, setLocks] = useState<{ [packageId: string]: boolean }>(() => {
@@ -89,7 +106,7 @@ export default function App() {
     const extraQuestions: Question[] = [
       {
         id: "Q-SHEET-01",
-        examId: "PKG-UTBK-2026",
+        examId: "PKG-UTBK",
         subExamName: "Literasi Bahasa Indonesia",
         questionText: "Contoh soal hasil sinkronisasi dari Google Spreadsheet ID: 1r_8Hw8paOLI4LuEtOUAterJEU-jsgdr96K5er5bh1PE \n\nBagian tubuh tumbuhan yang berfungsi sebagai organ pernafasan khusus pada tanaman bakau di daerah pantai berlumpur Kota Bandar Lampung adalah...",
         options: {
@@ -104,7 +121,7 @@ export default function App() {
       },
       {
         id: "Q-SHEET-02",
-        examId: "PKG-CPNS-2026",
+        examId: "PKG-CPNS",
         subExamName: "Tes Inteligensi Umum (TIU)",
         questionText: "Contoh soal hasil sinkronisasi dari Google Spreadsheet ID: 1r_8Hw8paOLI4LuEtOUAterJEU-jsgdr96K5er5bh1PE \n\nSemua aparatur sipil negara (ASN) wajib memegang teguh asas netralitas politik dalam pemilu. Sebagian pengajar di Bandar Lampung terpilih menjadi ASN.\n\nSimpulan mana yang PALING SAH?",
         options: {
@@ -128,7 +145,7 @@ export default function App() {
     // Update package counts in UI
     setPackages((prev) => {
       return prev.map(p => {
-        if (p.id === "PKG-UTBK-2026" || p.id === "PKG-CPNS-2026") {
+        if (p.id === "PKG-UTBK" || p.id === "PKG-CPNS") {
           return { ...p, totalQuestions: p.totalQuestions + 1 };
         }
         return p;
@@ -165,7 +182,7 @@ export default function App() {
               if (currentUser) {
                 setActiveTab('tryouts');
               } else {
-                setActiveTab('auth');
+                setActiveTab('auth-student');
               }
             }}
             onSelectCategory={handleSelectBentoCategory}
@@ -174,57 +191,65 @@ export default function App() {
       case 'tryouts':
         if (!currentUser) {
           return (
-            <div className="py-6">
+            <div className="py-6 flex justify-center">
               <AuthPortal onLoginSuccess={handleLoginSuccess} initialRole="student" />
             </div>
           );
         }
         return (
-          <TryoutDashboard
+          <StudentPortal
+            currentUser={currentUser}
             packages={packages}
             locks={locks}
             attempts={attempts.filter(a => a.userId === currentUser.id)}
             onStartExam={(id) => setActiveExamId(id)}
-            userRole={userRole}
+            questions={questions}
+            onLogout={handleLogout}
           />
         );
-      case 'ai-tutor':
-        if (!currentUser) {
-          return (
-            <div className="py-6">
-              <AuthPortal onLoginSuccess={handleLoginSuccess} initialRole="student" />
-            </div>
-          );
-        }
-        return <AIAssistant />;
       case 'admin':
         if (!currentUser || currentUser.role !== 'admin') {
           return (
-            <div className="py-6">
+            <div className="py-6 flex justify-center">
               <AuthPortal onLoginSuccess={handleLoginSuccess} initialRole="admin" />
             </div>
           );
         }
         return (
-          <AdminPanel
+          <AdminPortal
             packages={packages}
+            setPackages={setPackages}
             locks={locks}
             onToggleLock={handleToggleLock}
             questions={questions}
+            setQuestions={setQuestions}
             onAddQuestion={handleAddCustomQuestion}
             onImportMockQuestions={handleImportSpreadsheetQuestions}
+            onLogout={handleLogout}
+            onStartExam={(id) => {
+              setActiveExamId(id);
+              setActiveTab('tryouts');
+            }}
+            attempts={attempts}
+            setAttempts={setAttempts}
           />
         );
-      case 'auth':
+      case 'auth-student':
         return (
-          <div className="py-6">
-            <AuthPortal onLoginSuccess={handleLoginSuccess} />
+          <div className="py-6 flex justify-center">
+            <AuthPortal onLoginSuccess={handleLoginSuccess} initialRole="student" />
+          </div>
+        );
+      case 'auth-admin':
+        return (
+          <div className="py-6 flex justify-center">
+            <AuthPortal onLoginSuccess={handleLoginSuccess} initialRole="admin" />
           </div>
         );
       default:
         return (
           <Home 
-            onStartTryout={() => currentUser ? setActiveTab('tryouts') : setActiveTab('auth')} 
+            onStartTryout={() => currentUser ? setActiveTab('tryouts') : setActiveTab('auth-student')} 
             onSelectCategory={handleSelectBentoCategory} 
           />
         );
@@ -269,28 +294,30 @@ export default function App() {
       </main>
 
       {/* Common Footer */}
-      <footer className="bg-slate-50 border-t border-slate-100 py-8 text-center text-xs text-slate-500 font-medium">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-4">
-          <div className="flex flex-col sm:flex-row items-center justify-between gap-4">
-            <div className="flex items-center space-x-2">
-              <img 
-                src="https://bagus-supriyadi.biz.id/uploads/logo-bimbel-kata-kita-utbk-snbt.png" 
-                alt="Logo Kata Kita" 
-                className="h-6 w-auto object-contain"
-              />
-              <span className="font-display font-bold text-slate-700">© 2026 Bimbingan Belajar Kata Kita. All Rights Reserved.</span>
+      {(activeTab !== 'home' && activeTab !== 'tryouts' && activeTab !== 'admin') && (
+        <footer className="bg-slate-50 border-t border-slate-100 py-8 text-center text-xs text-slate-500 font-medium">
+          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-4">
+            <div className="flex flex-col sm:flex-row items-center justify-between gap-4">
+              <div className="flex items-center space-x-2">
+                <img 
+                  src="https://bagus-supriyadi.biz.id/uploads/logo-bimbel-kata-kita-utbk-snbt.png" 
+                  alt="Logo Kata Kita" 
+                  className="h-6 w-auto object-contain"
+                />
+                <span className="font-display font-bold text-slate-700">© Bimbingan Belajar Kata Kita. All Rights Reserved.</span>
+              </div>
+              <div className="flex flex-wrap justify-center gap-x-6 gap-y-2">
+                <a href="https://katakita-group.biz.id/" target="_blank" rel="noopener noreferrer" className="hover:text-blue-600 transition-colors">Website Resmi</a>
+                <a href="https://chat.whatsapp.com/K8thJWTEXZk1lOu0OveVel" target="_blank" rel="noopener noreferrer" className="hover:text-emerald-600 transition-colors">Grup Belajar WA</a>
+                <a href="mailto:belajar.katakita@gmail.com" className="hover:text-amber-600 transition-colors">belajar.katakita@gmail.com</a>
+              </div>
             </div>
-            <div className="flex flex-wrap justify-center gap-x-6 gap-y-2">
-              <a href="https://katakita-group.biz.id/" target="_blank" rel="noopener noreferrer" className="hover:text-blue-600 transition-colors">Website Resmi</a>
-              <a href="https://chat.whatsapp.com/K8thJWTEXZk1lOu0OveVel" target="_blank" rel="noopener noreferrer" className="hover:text-emerald-600 transition-colors">Grup Belajar WA</a>
-              <a href="mailto:belajar.katakita@gmail.com" className="hover:text-amber-600 transition-colors">belajar.katakita@gmail.com</a>
-            </div>
+            <p className="text-[10px] text-slate-400 font-mono tracking-wider pt-2 border-t border-slate-200/50">
+              Terhubung Google Spreadsheet ID: 1r_8Hw8paOLI4LuEtOUAterJEU-jsgdr96K5er5bh1PE
+            </p>
           </div>
-          <p className="text-[10px] text-slate-400 font-mono tracking-wider pt-2 border-t border-slate-200/50">
-            Terhubung Google Spreadsheet ID: 1r_8Hw8paOLI4LuEtOUAterJEU-jsgdr96K5er5bh1PE
-          </p>
-        </div>
-      </footer>
+        </footer>
+      )}
     </div>
   );
 }
